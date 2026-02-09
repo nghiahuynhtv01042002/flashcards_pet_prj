@@ -5,10 +5,9 @@
 #include "action/DeleteAction.hpp"
 #include "action/StudyAction.hpp"
 
-FlashcardApp::FlashcardApp(const std::string& db) {
+FlashcardApp::FlashcardApp(const std::string& db) : deck(db) {
 	// load deck
-	deck.load(db);
-
+	// deck.load();
 	// register actions
 	actions.push_back(std::make_unique<AddAction>());
 	actions.push_back(std::make_unique<EditAction>());

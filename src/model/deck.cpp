@@ -2,10 +2,11 @@
 #include <fstream>
 #include <sstream>
 #include <cctype>
+Deck::Deck(const std::string& file) : _file(file) {}
 
-void Deck::load(const std::string& file) {
+void Deck::load() {
     _cards.clear();
-    std::ifstream fs(file);
+    std::ifstream fs(_file);
     std::string line;
 
     while (std::getline(fs, line)) {
@@ -18,8 +19,8 @@ void Deck::load(const std::string& file) {
     }
 }
 
-void Deck::save(const std::string& file) const {
-    std::ofstream fs(file);
+void Deck::save() const {
+    std::ofstream fs(_file);
     for (const auto& card : _cards) {
         bool has_alnum = false;
         for (unsigned char ch : card.word) {
@@ -40,4 +41,8 @@ std::vector<Card>& Deck::cards() {
 
 const std::vector<Card>& Deck::cards() const {
 	return _cards;
+}
+
+const std::string& Deck::file() const {
+	return _file;
 }

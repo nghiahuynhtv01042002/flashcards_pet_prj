@@ -49,7 +49,15 @@ std::string NcursesUI::getInput(int row, const char* prompt) {
 	return std::string(buf);
 }
 void NcursesUI::message(const std::string& msg) {
-	mvprintw(LINES -1 ,2, "%s", msg.c_str());
+	mvprintw(LINES -1 ,COLS, "%s", msg.c_str());
 	refresh();
 	
+}
+void NcursesUI::message(int line, int col,const std::string& msg) {
+	mvprintw(line, col, "%s", msg.c_str());
+	refresh();
+}
+void NcursesUI::clearScreen() {
+	clear();
+	refresh();
 }

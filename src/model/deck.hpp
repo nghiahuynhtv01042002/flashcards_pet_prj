@@ -6,12 +6,15 @@
 #include <fstream>
 class Deck {
 public:
-	void load(const std::string& file);
-	void save(const std::string& file) const;
-
+	Deck(const std::string& file);
+	void load();
+	void save() const;
+	const std::string& file();
 	std::vector<Card>& cards();
 	const std::vector<Card>& cards() const;
-
+	const std::string& file() const;
 private:
+
 	std::vector<Card> _cards;
+	std::string _file;
 };
