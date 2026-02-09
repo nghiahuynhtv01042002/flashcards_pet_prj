@@ -73,8 +73,8 @@ std::string NcursesUI::getInput(int row,int col , const char* prompt) {
 	return std::string(buf);
 }
 
-void NcursesUI::getChar() {
-	getch();
+int  NcursesUI::getChar() {
+	return getch();
 }
 
 

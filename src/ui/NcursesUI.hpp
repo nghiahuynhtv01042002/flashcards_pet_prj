@@ -8,7 +8,7 @@ public:
 	std::string getInput(const char* prompt);
 	std::string getInput(int row, const char* prompt);
 	std::string getInput(int row, int col, const char* prompt);
-	void getChar();
+	int getChar();
 	void message(const std::string& msg);
 	void message(int line, int col,const std::string& msg);
 	void clearScreen();

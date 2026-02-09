@@ -7,8 +7,11 @@
 
 class StudyAction : public Action {
 public:
-public:
 	~StudyAction() = default;
 	const char* name() const  ;
 	void run(Deck& deck, NcursesUI& ui) ;
+private:
+	void flashCards(Deck& deck, NcursesUI& ui);
+	void listPairs(Deck& deck, NcursesUI& ui);
+	void practice(Deck& deck, NcursesUI& ui);
 };

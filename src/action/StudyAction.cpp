@@ -25,18 +25,15 @@ void StudyAction::run(Deck& deck, NcursesUI& ui)  {
 	switch (choice) {
 		case 0:
 			// Flash cards logic here
-			ui.getInput("Not implemented yet!");
-			ui.refreshScreen();
+			flashCards(deck, ui);
 			break;
 		case 1:
 			// List pair logic here
-			ui.getInput("Not implemented yet!");
-			ui.refreshScreen();
+			listPairs(deck, ui);
 			break;
 		case 2:
 			// Practice logic here
-			ui.getInput("Not implemented yet!");
-			ui.refreshScreen();
+			practice(deck, ui);
 			break;
 		case 3:
 			return; // Back
@@ -44,3 +41,37 @@ void StudyAction::run(Deck& deck, NcursesUI& ui)  {
 	
 }
 
+void StudyAction::flashCards(Deck& deck, NcursesUI& ui) {
+	for (auto& c : deck.cards()) {
+		ui.clearScreen();;
+		ui.message(2, 2, "WORD: " + c.word);
+		ui.message(10, 2, "[Enter] Show meaning | [Any] Next");
+		ui.refreshScreen();
+		if (ui.getChar() == 10) {
+			ui.message(4, 2, "MEANING: " + c.meaning);
+			ui.refreshScreen();
+			ui.getChar();
+		}
+	}
+}
+
+void StudyAction::listPairs(Deck& deck, NcursesUI& ui) {
+	if (deck.cards().empty()) {
+		ui.message("Empty deck!");
+		return;
+	}
+	std::vector<std::string> list;
+	for (auto& c : deck.cards()) {
+		std::string category = "WORD: " + c.word + " - MEANING: " + c.meaning;
+		list.push_back(category);
+	}
+	
+	ui.drawMenu("List Pairs", list);
+	ui.getChar();
+	return;
+}
+
+void StudyAction::practice(Deck& deck, NcursesUI& ui) {
+	ui.getInput("Not implemented yet!");
+	ui.refreshScreen();
+}
