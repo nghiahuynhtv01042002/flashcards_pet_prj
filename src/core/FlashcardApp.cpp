@@ -7,12 +7,12 @@
 
 FlashcardApp::FlashcardApp(const std::string& db) : deck(db) {
 	// load deck
-	// deck.load();
+	deck.load();
 	// register actions
+	actions.push_back(std::make_unique<StudyAction>());
 	actions.push_back(std::make_unique<AddAction>());
 	actions.push_back(std::make_unique<EditAction>());
 	actions.push_back(std::make_unique<DeleteAction>());
-	actions.push_back(std::make_unique<StudyAction>());
 }
 void FlashcardApp::run() {
 	while (true) {

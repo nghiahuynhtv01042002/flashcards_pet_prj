@@ -1,1 +1,2 @@
-txn|neword
+new|moi
+nhalow|lo of wibu

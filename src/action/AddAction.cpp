@@ -9,7 +9,7 @@ const char* AddAction::name() const{
 }
 
 void AddAction::run(Deck& deck, NcursesUI& ui){
-	clear();
+	ui.clearScreen();
 	Card c;
 	c.word = ui.getInput(2, "Enter Word: ");
 	bool has_alnum_word = false;
@@ -20,8 +20,8 @@ void AddAction::run(Deck& deck, NcursesUI& ui){
 		}
 	}
 	if (!has_alnum_word) {
-		mvprintw(4, 2, "Invalid word! Press any key...");
-		getch();
+		ui.message(4, 2, "Invalid word! Press any key...");
+		ui.getChar();
 	}
 	c.meaning = ui.getInput(6, "Enter Meaning: ");
 	
@@ -34,8 +34,8 @@ void AddAction::run(Deck& deck, NcursesUI& ui){
 	}
 
 	if (!has_alnum_meaning) {
-		mvprintw(8, 2, "Invalid meaning! Press any key...");
-		getch();
+		ui.message(8, 2, "Invalid meaning! Press any key...");
+		ui.getChar();
 		return;
 	}
 	deck.cards().push_back(c);

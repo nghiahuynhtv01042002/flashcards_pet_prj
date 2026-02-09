@@ -37,6 +37,18 @@ int NcursesUI::drawMenu(const std::string& title,
 	}
 }
 
+std::string NcursesUI::getInput(const char* prompt) {
+	char buf[256];
+	mvprintw(LINES -1 , 2, "%s", prompt);
+	echo();
+	curs_set(1);
+	refresh();
+	getnstr(buf, 255);
+	noecho();
+	curs_set(0);
+	return std::string(buf);
+}
+
 std::string NcursesUI::getInput(int row, const char* prompt) {
 	char buf[256];
 	mvprintw(row, 2, "%s", prompt);
@@ -48,6 +60,24 @@ std::string NcursesUI::getInput(int row, const char* prompt) {
 	curs_set(0);
 	return std::string(buf);
 }
+
+std::string NcursesUI::getInput(int row,int col , const char* prompt) {
+	char buf[256];
+	mvprintw(row, col, "%s", prompt);
+	echo();
+	curs_set(1);
+	refresh();
+	getnstr(buf, 255);
+	noecho();
+	curs_set(0);
+	return std::string(buf);
+}
+
+void NcursesUI::getChar() {
+	getch();
+}
+
+
 void NcursesUI::message(const std::string& msg) {
 	mvprintw(LINES -1 ,COLS, "%s", msg.c_str());
 	refresh();
@@ -59,5 +89,9 @@ void NcursesUI::message(int line, int col,const std::string& msg) {
 }
 void NcursesUI::clearScreen() {
 	clear();
+	refresh();
+}
+
+void NcursesUI::refreshScreen() {
 	refresh();
 }
