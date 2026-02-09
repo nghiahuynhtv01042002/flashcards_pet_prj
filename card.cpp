@@ -108,16 +108,22 @@ void Flashcard::study() {
 		getch();
 		return;
 	}
-
-	for (auto& c : cards) {
-		clear();
-		mvprintw(2, 2, "WORD: %s", c.word.c_str());
-		mvprintw(10, 2, "[Enter] Show meaning | [Any] Next");
-		refresh();
-		if (getch() == 10) {
-			mvprintw(4, 2, "MEANING: %s", c.meaning.c_str());
+	mvprintw(2, 2, "Study Mode");
+	std::vector<std::string> choices = {
+		"Flash cards", "List pair", "Practice", "Back"
+	};
+	int mod = menu(choices);
+	if (mod == 0) {
+		for (auto& c : cards) {
+			clear();
+			mvprintw(2, 2, "WORD: %s", c.word.c_str());
+			mvprintw(10, 2, "[Enter] Show meaning | [Any] Next");
 			refresh();
-			getch();
+			if (getch() == 10) {
+				mvprintw(4, 2, "MEANING: %s", c.meaning.c_str());
+				refresh();
+				getch();
+			}
 		}
 	}
 }
