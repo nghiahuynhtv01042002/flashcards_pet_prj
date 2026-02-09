@@ -70,8 +70,12 @@ void StudyAction::listPairs(Deck& deck, NcursesUI& ui) {
 	ui.getChar();
 	return;
 }
+Deck& dummy_func(Deck& deck) {
+	return deck;
+}
 
 void StudyAction::practice(Deck& deck, NcursesUI& ui) {
+	dummy_func(deck);
 	ui.getInput("Not implemented yet!");
 	ui.refreshScreen();
 }

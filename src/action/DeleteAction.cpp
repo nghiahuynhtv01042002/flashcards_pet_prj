@@ -14,8 +14,13 @@ void DeleteAction::run(Deck& deck, NcursesUI& ui) {
 		return;
 	}
 
-	for (auto& c : deck.cards()) {
-		ui.message("WORD: " + c.word);
-		// logic study ở đây
+	std::vector<std::string> list;
+	for (auto& c : deck.cards()) list.push_back(c.word);
+	list.push_back("Back");
+
+	int idx = ui.drawMenu("Delete Card",list);
+	if (idx < (int)deck.cards().size()) {
+		deck.cards().erase(deck.cards().begin() + idx);
+		deck.save();
 	}
 }
