@@ -1,6 +1,6 @@
 #include <ncurses.h>
-#include "card.hpp"
-
+#include "model/card.hpp"
+#include "core/FlashcardApp.hpp"
 int main() {
 	initscr();
 	cbreak();
@@ -8,8 +8,7 @@ int main() {
 	keypad(stdscr, TRUE);
 	curs_set(0);
 
-	Flashcard app("cards.txt");
-	app.load();
+	FlashcardApp app("cards.txt");
 	app.run();
 
 	endwin();

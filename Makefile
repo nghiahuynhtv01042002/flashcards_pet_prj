@@ -1,21 +1,28 @@
-CXX      := g++
-CXXFLAGS := -Wall -Wextra -std=c++17
-LDFLAGS  := -lncurses
+TARGET = flashCardsApp
 
-TARGET   := flashcard
-SRCS     := main.cpp card.cpp
-OBJS     := $(SRCS:.cpp=.o)
+CXX = g++
+CXXFLAGS = -Wall -Wextra -std=c++17 -I. -Isrc 
+LDFLAGS = -lncurses
+
+SRC_DIR = src
+BUILD_DIR = build
+
+SRCS := $(shell find $(SRC_DIR) -name "*.cpp")
+OBJS := $(SRCS:%.cpp=$(BUILD_DIR)/%.o)
 
 all: $(TARGET)
 
 $(TARGET): $(OBJS)
-	$(CXX) $(CXXFLAGS) -o $@ $^ $(LDFLAGS)
+	$(CXX) $(OBJS) -o $@ $(LDFLAGS)
 
-%.o: %.cpp
+$(BUILD_DIR)/%.o: %.cpp
+	@mkdir -p $(dir $@)
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
 clean:
-	rm -f $(OBJS) $(TARGET)
+	rm -rf $(BUILD_DIR) $(TARGET)
 
-.PHONY: all clean
+run: all
+	./$(TARGET)
 
+.PHONY: all clean run
