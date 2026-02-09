@@ -1,5 +1,10 @@
 #include "core/FlashcardApp.hpp"
 #include "action/Action.hpp"
+#include "action/AddAction.hpp"
+#include "action/EditAction.hpp"
+#include "action/DeleteAction.hpp"
+#include "action/StudyAction.hpp"
+
 FlashcardApp::FlashcardApp(const std::string& db) {
 	// load deck
 	deck.load(db);
