@@ -168,8 +168,17 @@ void Flashcard::edit() {
 	int idx = menu(list);
 	if (idx < (int)cards.size()) {
 		clear();
-		cards[idx].word = input(2, "New word: ");
-		cards[idx].meaning = input(4, "New meaning: ");
+		mvprintw(2, 2, "Editing Card: %s", cards[idx].word.c_str());
+		int mod = menu({"Edit Word", "Edit Meaning","Edit Word and Meaning","Back"});
+		clear();
+		if (mod == 0) {
+			cards[idx].word = input(4, "New word: ");
+		} else if (mod == 1) {
+			cards[idx].meaning = input(6, "New meaning: ");
+		} else if (mod == 2) {
+			cards[idx].word = input(4, "New word: ");
+			cards[idx].meaning = input(6, "New meaning: ");
+		}
 		save();
 	}
 }
